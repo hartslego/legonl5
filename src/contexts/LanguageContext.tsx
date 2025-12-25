@@ -3846,6 +3846,29 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
           return;
         }
 
+        // First, try Netlify Edge Function for geolocation (preferred)
+        // This properly maps NL and BE to Dutch
+        try {
+          const netlifyResponse = await fetch('/api/detect-country', {
+            method: 'GET',
+            headers: {
+              'Content-Type': 'application/json',
+            },
+          });
+
+          if (netlifyResponse.ok) {
+            const netlifyData = await netlifyResponse.json();
+            if (netlifyData.suggestedLanguage && ['en', 'nl', 'de', 'fr', 'es'].includes(netlifyData.suggestedLanguage)) {
+              setLanguageState(netlifyData.suggestedLanguage as Language);
+              localStorage.setItem(LANGUAGE_STORAGE_KEY, netlifyData.suggestedLanguage);
+              return;
+            }
+          }
+        } catch {
+          // Netlify endpoint not available, fall through to Supabase fallback
+        }
+
+        // Fallback to Supabase function
         const supabaseUrl = import.meta.env.VITE_SUPABASE_URL;
         if (!supabaseUrl) return;
 

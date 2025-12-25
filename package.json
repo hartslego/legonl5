@@ -1,4 +1,36 @@
-# Copy this to .env in your new Bolt project
-
-VITE_SUPABASE_URL=https://nsfinmqvpwnvjbflcqru.supabase.co
-VITE_SUPABASE_ANON_KEY=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im5zZmlubXF2cHdudmpiZmxjcXJ1Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjQyNjA3MTUsImV4cCI6MjA3OTgzNjcxNX0.XaBIz3wb-AgumGuJ34vpsA5PJufyHdFRyr9ZbtFjBmQ
+{
+  "name": "legonl5",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc && vite build",
+    "lint": "eslint .",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.78.0",
+    "lucide-react": "^0.469.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-helmet-async": "^2.0.5",
+    "react-router-dom": "^7.11.0"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.25.0",
+    "@types/react": "^18.3.17",
+    "@types/react-dom": "^18.3.5",
+    "@vitejs/plugin-react": "^4.7.0",
+    "autoprefixer": "^10.4.23",
+    "eslint": "^9.25.0",
+    "eslint-plugin-react-hooks": "^5.2.0",
+    "eslint-plugin-react-refresh": "^0.4.19",
+    "globals": "^16.0.0",
+    "postcss": "^8.5.6",
+    "tailwindcss": "^3.4.19",
+    "typescript": "~5.7.3",
+    "typescript-eslint": "^8.30.1",
+    "vite": "^6.4.1"
+  }
+}
